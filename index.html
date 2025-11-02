@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Good Morning, Roro 🌸</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{
+  --bg1:#fff6f8;
+  --bg2:#ffeef6;
+  --accent:#ff6fa3;
+  --accent-soft:#ff9fc0;
+  --card:#ffffffcc;
+  --text:#3c2b2b;
+  --muted:#8b7272;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  background: radial-gradient(1200px 500px at 10% 10%, #fff7fb 0%, transparent 10%),
+              linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+.card{
+  width:min(760px,96%);
+  max-width:760px;
+  background:var(--card);
+  border-radius:20px;
+  padding:26px;
+  box-shadow: 0 20px 50px rgba(160,95,120,0.12);
+  position:relative;
+  overflow:hidden;
+}
+
+.top{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.avatar{
+  width:72px;height:72px;border-radius:16px;
+  background: linear-gradient(180deg,var(--accent),var(--accent-soft));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:28px;
+  box-shadow:0 8px 22px rgba(255,111,163,0.18);
+  flex-shrink:0;
+}
+
+.name-wrap{ display:flex; flex-direction:column; gap:6px; }
+.greet{
+  font-size:22px;
+  color:var(--text);
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.roro{
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:0.2px;
+  position:relative;
+  opacity:0;
+  transform:translateY(8px) scale(.98);
+  animation: nameIn 750ms cubic-bezier(.2,.9,.3,1) forwards 450ms;
+}
+@keyframes nameIn{
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+.sparkles{ position: absolute; left: 62px; top: 6px; pointer-events:none; }
+.sparkles i{
+  display:inline-block; font-style:normal; opacity:0; transform:translateY(6px) scale(.6) rotate(10deg);
+  animation: sparkle 1000ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+.sparkles i:nth-child(1){ animation-delay:520ms }
+.sparkles i:nth-child(2){ animation-delay:640ms }
+.sparkles i:nth-child(3){ animation-delay:760ms }
+@keyframes sparkle{
+  0%{ opacity:0; transform: translateY(6px) scale(.6) rotate(10deg) }
+  40%{ opacity:1; transform: translateY(-6px) scale(1.05) rotate(0deg) }
+  100%{ opacity:0; transform: translateY(-24px) scale(.8) rotate(-10deg) }
+}
+
+.subtitle{ color:var(--muted); font-size:13px; margin:0 }
+
+.hearts{ position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.hearts i{
+  position:absolute; font-style:normal; opacity:0.9; transform-origin:center;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 10px 20px rgba(255,111,163,0.08));
+}
+@keyframes floatUp{
+  0%{ transform: translateY(30vh) scale(.7) rotate(0deg); opacity:0 }
+  10%{ opacity:1 }
+  100%{ transform: translateY(-30vh) scale(1.05) rotate(360deg); opacity:0 }
+}
+
+.body{
+  position:relative; z-index:1; margin-top:18px;
+  display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+}
+.msg-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88));
+  padding:18px; border-radius:14px; color:var(--text);
+  box-shadow: 0 8px 30px rgba(150,85,110,0.06);
+  overflow-wrap: break-word;
+}
+.msg{
+  margin:0; font-size:16px; line-height:1.45; min-height:64px;
+  color:var(--text);
+  opacity:0; transform:translateY(8px);
+}
+.typed{
+  display:inline-block; white-space:pre-wrap;
+  border-right: 2px solid rgba(60,43,43,0.14);
+  padding-right:4px;
+  animation: caret 900ms steps(1) infinite;
+}
+@keyframes caret{ 50%{ border-color: transparent } }
+
+.controls{ display:flex; flex-direction:column; gap:8px; align-items:flex-end; margin-left:8px }
+.play{
+  background:linear-gradient(180deg,var(--accent),var(--accent-soft));
+  border:none; color:white; padding:10px 14px; border-radius:12px; font-size:15px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 30px rgba(255,111,163,0.14);
+}
+.play.paused{ background:transparent; color:var(--accent); border:1px solid rgba(255,111,163,0.14) }
+.volume{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted) }
+input[type="range"]{ -webkit-appearance:none; width:150px; height:8px; background:linear-gradient(90deg,var(--accent),var(--accent-soft)); border-radius:8px; outline:none }
+input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.12) }
+
+.footer{ margin-top:14px; font-size:13px; color:var(--muted); text-align:right; opacity:0.95 }
+
+@media (max-width:520px){
+  .body{ grid-template-columns:1fr; }
+  .controls{ align-items:flex-start; margin-left:0; }
+  .avatar{ width:56px;height:56px;font-size:22px }
+}
+</style>
+</head>
+<body>
+<div class="card" role="region" aria-label="Good morning card for Roro">
+  <div class="top">
+    <div class="avatar" aria-hidden="true">R</div>
+    <div style="position:relative;">
+      <div class="name-wrap">
+        <div class="greet">
+          <span class="roro" id="roroName">Good morning, Roro 🌤️</span>
+          <div class="sparkles" aria-hidden="true" id="sparkles">
+            <i>✨</i><i>✨</i><i>✨</i>
+          </div>
+        </div>
+        <p class="subtitle">A little thing I made to start your day softer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="msg-card">
+      <p id="msg" class="msg" aria-live="polite">
+        <span class="typed" id="typedLine"></span>
+      </p>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button id="playBtn" class="play" aria-pressed="false" title="Play song">
+        <span id="playIcon">♡</span>
+        <span id="playText">Play melody</span>
+      </button>
+      <div class="volume" aria-hidden="false">
+        <label for="vol">Volume</label>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volume control">
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Made for you 💕</div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <audio id="audio" preload="none" src="CHRISTINA PERRI - YOU ARE MY SUNSHINE [Lyric Video].mp3"></audio>
+</div>
+
+<script>
+const message = `I hope your day starts with a smile — 
+the kind that makes everything feel a little lighter.
+You deserve the softest mornings and the happiest thoughts.
+Just wanted to remind you that someone out here really hopes today treats you kindly 💫`;
+
+const typedEl = document.getElementById('typedLine');
+function typeText(text, el, speed=40){
+  let i = 0;
+  el.textContent = '';
+  return new Promise(resolve=>{
+    const t = setInterval(()=>{
+      el.textContent += text[i++];
+      if (i >= text.length){
+        clearInterval(t);
+        setTimeout(()=> el.style.borderRight = 'none', 400);
+        resolve();
+      }
+    }, speed);
+  });
+}
+
+const msgEl = document.getElementById('msg');
+async function revealMessage(){
+  await typeText(message, typedEl, 35);
+  msgEl.style.transition = 'transform 420ms ease, opacity 420ms ease';
+  msgEl.style.transform = 'translateY(0)';
+  msgEl.style.opacity = '1';
+}
+
+setTimeout(revealMessage, 1150);
+
+const hearts = document.getElementById('hearts');
+function spawnHeart(){
+  const e = document.createElement('i');
+  e.textContent = Math.random() > 0.6 ? '💖' : '💗';
+  e.style.left = Math.random()*100 + '%';
+  e.style.fontSize = (18 + Math.random()*20) + 'px';
+  e.style.opacity = (Math.random()*0.5 + 0.35);
+  e.style.animationDuration = (6 + Math.random()*6) + 's';
+  hearts.appendChild(e);
+  setTimeout(()=> e.remove(), 14000);
+}
+const heartsInterval = setInterval(spawnHeart, 850);
+
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const playIcon = document.getElementById('playIcon');
+const playText = document.getElementById('playText');
+const vol = document.getElementById('vol');
+audio.volume = parseFloat(vol.value);
+
+vol.addEventListener('input', (e)=> audio.volume = parseFloat(e.target.value));
+
+function pulseAvatar(){
+  const avatar = document.querySelector('.avatar');
+  avatar.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],
+                 {duration:520,easing:'cubic-bezier(.2,.9,.3,1)'});
+}
+
+playBtn.addEventListener('click', ()=>{
+  if (audio.paused){
+    audio.play().catch(()=>{});
+    playBtn.classList.remove('paused');
+    playIcon.textContent = '💓';
+    playText.textContent = 'Playing';
+    playBtn.setAttribute('aria-pressed','true');
+    pulseAvatar();
+  } else {
+    audio.pause();
+    playBtn.classList.add('paused');
+    playIcon.textContent = '♡';
+    playText.textContent = 'Play melody';
+    playBtn.setAttribute('aria-pressed','false');
+  }
+});
+
+audio.addEventListener('ended', ()=>{
+  playBtn.classList.add('paused');
+  playIcon.textContent = '♡';
+  playText.textContent = 'Play melody';
+  playBtn.setAttribute('aria-pressed','false');
+});
+</script>
+</body>
+</html>
